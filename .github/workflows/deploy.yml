@@ -1,0 +1,68 @@
+name: Deploy to DomaiNesia (FTP)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Laravel App & Public Assets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy Laravel core to /app/
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          server-dir: /app/
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            **/vendor/**
+            **/public/**
+            **/storage/**
+            **/docker/**
+            **/tests/**
+            .env
+            .env.*
+            .dockerignore
+            .gitattributes
+            Dockerfile
+            render.yaml
+            *.md
+            *.sql
+            *.zip
+            phpunit.xml
+            package.json
+            package-lock.json
+            vite.config.js
+
+      - name: Deploy public assets to /public_html/
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          local-dir: ./public/
+          server-dir: /public_html/
+          dangerous-clean-slate: false
+          exclude: |
+            index.php
+            storage
+            storage/**
+            .htaccess
+            .git*
