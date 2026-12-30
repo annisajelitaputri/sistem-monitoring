@@ -84,7 +84,7 @@ class RekapKelasController extends Controller
         $end = $start->copy()->endOfMonth()->startOfDay();
 
         // Daftar tahun: dari data absensi yang ada + tahun berjalan (otomatis bertambah)
-        $tahunList = AbsensiSiswa::selectRaw('YEAR(tanggal) as y')->distinct()->pluck('y')
+        $tahunList = AbsensiSiswa::selectRaw('EXTRACT(YEAR FROM tanggal) as y')->distinct()->pluck('y')
             ->push(now()->year)->push($tahun)
             ->map(fn ($y) => (int) $y)->unique()->sortDesc()->values();
 

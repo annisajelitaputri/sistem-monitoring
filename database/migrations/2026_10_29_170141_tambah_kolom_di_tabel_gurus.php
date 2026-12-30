@@ -11,16 +11,22 @@ return new class extends Migration
     {
         // 1. Kolom baru
         Schema::table('gurus', function (Blueprint $table) {
-            $table->unsignedInteger('urutan')->default(0);
-            $table->boolean('tampil_di_web')->default(true);
-            $table->enum('jenis_kelamin', ['L', 'P'])->nullable();
-            $table->string('pendidikan')->nullable();
-            $table->text('bio')->nullable();
+            if (!Schema::hasColumn('gurus', 'urutan'))        $table->unsignedInteger('urutan')->default(0);
+            if (!Schema::hasColumn('gurus', 'tampil_di_web')) $table->boolean('tampil_di_web')->default(true);
+            if (!Schema::hasColumn('gurus', 'jenis_kelamin')) $table->string('jenis_kelamin', 1)->nullable();
+            if (!Schema::hasColumn('gurus', 'pendidikan'))    $table->string('pendidikan')->nullable();
+            if (!Schema::hasColumn('gurus', 'bio'))           $table->text('bio')->nullable();
         });
 
-        // 2. Ubah jabatan & mapel agar bisa menyimpan JSON
-        DB::statement('ALTER TABLE gurus MODIFY jabatan TEXT NULL');
-        DB::statement('ALTER TABLE gurus MODIFY mapel TEXT NULL');
+        // 2. Ubah jabatan & mapel agar bisa menyimpan JSON (lintas MySQL & PostgreSQL)
+        $driver = DB::getDriverName();
+        if ($driver === 'pgsql') {
+            DB::statement('ALTER TABLE gurus ALTER COLUMN jabatan TYPE TEXT, ALTER COLUMN jabatan DROP NOT NULL');
+            DB::statement('ALTER TABLE gurus ALTER COLUMN mapel TYPE TEXT, ALTER COLUMN mapel DROP NOT NULL');
+        } elseif ($driver === 'mysql') {
+            DB::statement('ALTER TABLE gurus MODIFY jabatan TEXT NULL');
+            DB::statement('ALTER TABLE gurus MODIFY mapel TEXT NULL');
+        }
 
         // 3. Data lama diubah jadi daftar berisi satu item
         DB::table('gurus')->get()->each(function ($guru) {

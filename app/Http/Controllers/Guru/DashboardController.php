@@ -34,7 +34,7 @@ class DashboardController extends Controller
             }
 
             $terakhir = AbsensiSiswa::where('kelas_id', $kelas->id)
-                ->selectRaw("tanggal, SUM(status = 'hadir') as hadir, SUM(status <> 'hadir') as tidak_hadir")
+                ->selectRaw("tanggal, SUM(CASE WHEN status = 'hadir' THEN 1 ELSE 0 END) as hadir, SUM(CASE WHEN status <> 'hadir' THEN 1 ELSE 0 END) as tidak_hadir")
                 ->groupBy('tanggal')
                 ->orderByDesc('tanggal')
                 ->limit(3)

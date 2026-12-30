@@ -14,7 +14,7 @@ class MapelController extends Controller
         $keyword = trim((string) $request->query('q', ''));
 
         $mapel = Mapel::query()
-            ->when($keyword !== '', fn ($q) => $q->where('nama', 'like', "%{$keyword}%"))
+            ->when($keyword !== '', fn ($q) => $q->whereRaw('LOWER(nama) LIKE ?', ['%' . mb_strtolower($keyword) . '%']))
             ->orderBy('nama')
             ->paginate(15)
             ->withQueryString();

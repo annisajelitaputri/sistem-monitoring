@@ -5,7 +5,7 @@
 @section('content')
 @php
     $kepsek = $kepsek ?? \App\Models\Guru::where('status', 'aktif')
-        ->where('jabatan', 'like', '%kepala sekolah%')
+        ->whereRaw('LOWER(jabatan) LIKE ?', ['%kepala sekolah%'])
         ->first();
 
     $guru = collect($guru ?? $gurus ?? [])

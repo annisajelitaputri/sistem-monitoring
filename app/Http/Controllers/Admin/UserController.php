@@ -16,8 +16,9 @@ class UserController extends Controller
         $users = User::query()
             ->when($request->filled('q'), function ($q) use ($request) {
                 $q->where(function ($w) use ($request) {
-                    $w->where('name', 'like', '%' . $request->q . '%')
-                      ->orWhere('username', 'like', '%' . $request->q . '%');
+                    $like = '%' . mb_strtolower($request->q) . '%';
+                    $w->whereRaw('LOWER(name) LIKE ?', [$like])
+                      ->orWhereRaw('LOWER(username) LIKE ?', [$like]);
                 });
             })
             ->when($request->filled('peran'), fn ($q) => $q->where('role', $request->peran))

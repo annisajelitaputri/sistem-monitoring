@@ -14,7 +14,7 @@ class KelasController extends Controller
     {
         $kelas = Kelas::with('waliKelas')
             ->withCount('siswa')
-            ->when($request->q, fn ($q, $s) => $q->where('nama_kelas', 'like', "%{$s}%"))
+            ->when($request->q, fn ($q, $s) => $q->whereRaw('LOWER(nama_kelas) LIKE ?', ['%' . mb_strtolower($s) . '%']))
             ->when($request->tahun_ajaran, fn ($q, $t) => $q->where('tahun_ajaran', $t))
             ->orderBy('id')
             ->paginate(4)

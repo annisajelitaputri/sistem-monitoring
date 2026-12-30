@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('guru_id')->constrained('gurus')->cascadeOnDelete();
             $table->date('tanggal');
             $table->time('jam_masuk')->nullable();
-            $table->enum('status', ['hadir', 'sakit', 'izin', 'alpha']);
+            $table->string('status', 20);
             $table->string('keterangan')->nullable();
             $table->foreignId('dicatat_oleh')->nullable()
                   ->constrained('users')->nullOnDelete();

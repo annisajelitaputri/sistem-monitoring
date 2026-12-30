@@ -12,18 +12,19 @@ class KegiatanController extends Controller
     public function index(Request $request)
     {
         $kegiatans = Kegiatan::query()
-            ->when($request->filled('q'), fn ($q) => $q->where('judul', 'like', '%' . $request->q . '%'))
+            ->when($request->filled('q'), fn ($q) => $q->whereRaw('LOWER(judul) LIKE ?', ['%' . mb_strtolower($request->q) . '%']))
             ->when($request->filled('tahun'), fn ($q) => $q->whereYear('tanggal', $request->tahun))
             ->orderByDesc('tanggal')
             ->orderByDesc('id')
             ->paginate(10)
             ->withQueryString();
 
-        $daftarTahun = Kegiatan::selectRaw('YEAR(tanggal) as tahun')
+        $daftarTahun = Kegiatan::selectRaw('EXTRACT(YEAR FROM tanggal) as tahun')
             ->whereNotNull('tanggal')
             ->distinct()
             ->orderByDesc('tahun')
-            ->pluck('tahun');
+            ->pluck('tahun')
+            ->map(fn ($t) => (int) $t);
 
         return view('pages.admin.kegiatan', compact('kegiatans', 'daftarTahun'));
     }

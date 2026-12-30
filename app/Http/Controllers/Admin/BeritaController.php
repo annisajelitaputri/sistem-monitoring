@@ -12,7 +12,7 @@ class BeritaController extends Controller
     public function index(Request $request)
     {
         $beritas = Berita::query()
-            ->when($request->q, fn ($q, $cari) => $q->where('judul', 'like', "%{$cari}%"))
+            ->when($request->q, fn ($q, $cari) => $q->whereRaw('LOWER(judul) LIKE ?', ['%' . mb_strtolower($cari) . '%']))
             ->when($request->kategori, fn ($q, $kat) => $q->where('kategori', $kat))
             ->orderByDesc('tanggal')
             ->paginate(10)

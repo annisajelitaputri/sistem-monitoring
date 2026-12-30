@@ -4,17 +4,18 @@
 
 @push('styles')
 <style>
-    .tenaga-page .tenaga-hero .tenaga-container { position: relative; }
-    .tenaga-page .kg-text { max-width: calc(100% - 420px); }
+    .tenaga-page .tenaga-hero { padding-bottom: 88px; }
+    .tenaga-page .tenaga-hero .tenaga-container { position: relative; min-height: 230px; display: flex; align-items: center; }
+    .tenaga-page .kg-text { max-width: calc(100% - 430px); }
 
     .tenaga-page .kg-photo {
-        position: absolute; right: 0; top: -20px; width: 340px; height: 250px;
+        position: absolute; right: 0; top: 0; width: 330px; height: 228px;
         border: 8px solid #fff; border-radius: 26px; transform: rotate(3deg);
         background-size: cover; background-position: center;
         box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
     }
     .tenaga-page .kg-badge {
-        position: absolute; right: 250px; top: 215px; z-index: 2;
+        position: absolute; right: 180px; top: 184px; z-index: 2;
         display: flex; align-items: center; gap: 11px; padding: 12px 18px;
         background: #fff; color: #0b1b3f; border-radius: 16px;
         box-shadow: 0 12px 28px rgba(10, 30, 90, .25);
@@ -28,6 +29,8 @@
     }
 
     @media (max-width: 1000px) {
+        .tenaga-page .tenaga-hero { padding-bottom: 56px; }
+        .tenaga-page .tenaga-hero .tenaga-container { min-height: auto; }
         .tenaga-page .kg-text { max-width: 100%; }
         .tenaga-page .kg-photo,
         .tenaga-page .kg-badge { display: none; }

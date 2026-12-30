@@ -26,7 +26,8 @@ class SiswaController extends Controller
     {
         $siswas = Siswa::with('kelas')
             ->when($request->q, fn ($q, $s) => $q->where(function ($w) use ($s) {
-                $w->where('nama', 'like', "%{$s}%")->orWhere('nis', 'like', "%{$s}%");
+                $like = '%' . mb_strtolower($s) . '%';
+                $w->whereRaw('LOWER(nama) LIKE ?', [$like])->orWhereRaw('LOWER(nis) LIKE ?', [$like]);
             }))
             ->when($request->kelas, fn ($q, $k) => $q->whereHas('kelas', fn ($w) => $w->where('nama_kelas', $k)))
             ->orderBy('id')

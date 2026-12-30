@@ -20,7 +20,8 @@ class GuruController extends Controller
     {
         $gurus = Guru::query()
             ->when($request->q, fn ($q, $s) => $q->where(function ($w) use ($s) {
-                $w->where('nama', 'like', "%{$s}%")->orWhere('nip', 'like', "%{$s}%");
+                $like = '%' . mb_strtolower($s) . '%';
+                $w->whereRaw('LOWER(nama) LIKE ?', [$like])->orWhereRaw('LOWER(nip) LIKE ?', [$like]);
             }))
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
             ->orderBy('id')
