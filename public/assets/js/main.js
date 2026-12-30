@@ -824,23 +824,106 @@ function setupNavbar() {
 }
 
 /* =====================================================
-   ANIMASI MUNCUL SAAT SCROLL
+   ANIMASI MUNCUL SAAT SCROLL (halaman publik / landing)
    ===================================================== */
 function setupReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("is-visible"));
+  // Jangan dijalankan di panel admin / guru agar interaksi tabel & form tetap instan
+  if (document.body.classList.contains("admin-body") || document.body.classList.contains("login-body")) {
     return;
   }
+
+  // Aktifkan mode progresif: elemen hanya disembunyikan saat JS siap
+  document.documentElement.classList.add("js-reveal");
+
+  // Pemetaan elemen landing page agar konsisten & smooth tanpa duplikasi class di Blade
+  const targets = [
+    // Beranda
+    [".stats", "up", false],
+    [".about-vis", "left", false],
+    [".about > div:last-child > .eyebrow, .about > div:last-child > .h2, .about > div:last-child > .lead", "right", true],
+    [".about > div:last-child > .feat", "right", true],
+    ["#kompetensi .eyebrow, #kompetensi .h2", "up", true],
+    [".prog", "up", true],
+    [".sec-head", "up", false],
+    [".news-main", "scale", false],
+    [".news-side", "right", true],
+    [".gal-item", "scale", true],
+    // Profil
+    [".p-visual", "scale", false],
+    [".p-grid .history", "left", false],
+    [".p-grid .side .visi, .p-grid .side .misi", "right", true],
+    [".fas .eyebrow, .fas .h2, .fas .sub", "up", true],
+    [".fas-card", "up", true],
+    // Tenaga Pendidik & Detail Guru
+    [".tenaga-heading", "up", false],
+    [".kepsek-card", "scale", false],
+    [".guru-card-link", "up", true],
+    [".gd-card", "scale", false],
+    // Berita & Kegiatan & Detail
+    [".st-chips", "fade", false],
+    [".st-feature", "scale", false],
+    [".st-row", "up", true],
+    [".st-card", "up", true],
+    [".kd-article", "scale", false],
+    // Kontak
+    [".st-info", "left", true],
+    [".st-map", "right", false],
+    // Footer
+    [".foot-grid > div", "up", true],
+  ];
+
+  const items = new Set(document.querySelectorAll(".reveal, [data-reveal]"));
+
+  targets.forEach(([selector, mode, stagger]) => {
+    const nodes = document.querySelectorAll(selector);
+    nodes.forEach((el, idx) => {
+      if (!el.hasAttribute("data-reveal") && !el.classList.contains("reveal")) {
+        el.setAttribute("data-reveal", mode);
+      }
+      if (stagger && !el.style.getPropertyValue("--reveal-delay")) {
+        const delay = Math.min(idx * 80, 360);
+        el.style.setProperty("--reveal-delay", delay + "ms");
+      }
+      items.add(el);
+    });
+  });
+
+  if (!items.size) return;
+
+  const revealEl = (el) => {
+    if (el.classList.contains("in")) return;
+    el.classList.add("in", "is-visible");
+    const raw = getComputedStyle(el).getPropertyValue("--reveal-delay").trim();
+    const ms = parseFloat(raw) || 0;
+    setTimeout(() => el.classList.add("reveal-done"), ms + 750);
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(revealEl);
+    return;
+  }
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (en.isIntersecting) {
-        en.target.classList.add("is-visible");
+        revealEl(en.target);
         io.unobserve(en.target);
       }
     });
-  }, { threshold: 0.12 });
-  items.forEach((el) => io.observe(el));
+  }, { threshold: 0.08, rootMargin: "0px 0px -36px 0px" });
+
+  // Elemen yang sudah terlihat atau di atas viewport langsung dimunculkan
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  items.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 0.96 && rect.bottom > 0) {
+      revealEl(el);
+    } else if (rect.bottom <= 0) {
+      revealEl(el);
+    } else {
+      io.observe(el);
+    }
+  });
 }
 
 /* =====================================================

@@ -2,7 +2,7 @@
    SMKN 9 LUWU - style.css (SATU FILE untuk semua halaman)
    Urutan: dasar > navbar > tombol > hero > umum > beranda
            > halaman dalam > modal > login > footer > responsive
-   Font di layout: Plus Jakarta Sans + Syne
+   Font di layout: Plus Jakarta Sans
    ========================================================= */
 
 /* ================= DASAR ================= */
@@ -14,7 +14,7 @@
     --shadow: 0 14px 40px rgba(30, 64, 175, .12);
     --radius: 22px;
     --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -122,7 +122,7 @@ svg:not([width]) { width: 1em; height: 1em; flex-shrink: 0; }
     padding: 9px 18px; border-radius: 999px; margin-bottom: 26px; backdrop-filter: blur(6px);
 }
 .pill-top i { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(245,184,46,.3); }
-.hero-in h1 { font-family: var(--font-display); font-weight: 800; color: #fff; font-size: clamp(32px, 5.2vw, 58px); line-height: 1.12; margin-bottom: 22px; }
+.hero-in h1 { font-family: var(--font-display); font-weight: 800; color: #fff; font-size: clamp(32px, 5.2vw, 58px); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 22px; }
 .hero-in h1 .gold { display: block; color: var(--gold); }
 .hero-in > p { color: rgba(255,255,255,.9); font-size: 15px; max-width: 460px; margin-bottom: 30px; line-height: 1.7; }
 .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
@@ -444,8 +444,63 @@ svg:not([width]) { width: 1em; height: 1em; flex-shrink: 0; }
 .foot-copy { border-top: 1px solid rgba(255,255,255,.08); padding: 18px 24px; text-align: center; font-size: 11px; color: #8e9acb; }
 
 /* ================= ANIMASI SCROLL ================= */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translate3d(0, 22px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.hero-in .pill-top,
+.hero-in h1,
+.hero-in > p,
+.hero-in .hero-btns,
+.hero-in .checks,
+.p-hero-text .crumb,
+.p-hero-text h1,
+.p-hero-text .bars,
+.p-hero-text p,
+.tenaga-hero .tenaga-crumb,
+.tenaga-hero h1,
+.tenaga-hero .tenaga-bars,
+.tenaga-hero p {
+    animation: heroFadeUp .75s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.hero-in .pill-top, .p-hero-text .crumb, .tenaga-hero .tenaga-crumb { animation-delay: .04s; }
+.hero-in h1, .p-hero-text h1, .tenaga-hero h1 { animation-delay: .12s; }
+.p-hero-text .bars, .tenaga-hero .tenaga-bars { animation-delay: .2s; }
+.hero-in > p, .p-hero-text p, .tenaga-hero p { animation-delay: .24s; }
+.hero-in .hero-btns { animation-delay: .34s; }
+.hero-in .checks { animation-delay: .42s; }
+
+html.js-reveal .reveal,
+html.js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+        opacity .7s cubic-bezier(.22, 1, .36, 1),
+        transform .7s cubic-bezier(.22, 1, .36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+html.js-reveal [data-reveal="left"] { transform: translate3d(-28px, 0, 0); }
+html.js-reveal [data-reveal="right"] { transform: translate3d(28px, 0, 0); }
+html.js-reveal [data-reveal="scale"] { transform: translate3d(0, 18px, 0) scale(.96); }
+html.js-reveal [data-reveal="fade"] { transform: none; }
+
+html.js-reveal .reveal.in,
+html.js-reveal .reveal.is-visible,
+html.js-reveal [data-reveal].in,
+html.js-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal.reveal-done,
+[data-reveal].reveal-done {
+    transition-delay: 0ms !important;
+    will-change: auto;
+}
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1200px) {
@@ -514,7 +569,15 @@ svg:not([width]) { width: 1em; height: 1em; flex-shrink: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-slide, .m-box, .reveal { transition: none; animation: none; }
+    .hero-slide, .m-box, .reveal, [data-reveal],
+    .hero-in .pill-top, .hero-in h1, .hero-in > p, .hero-in .hero-btns, .hero-in .checks,
+    .p-hero-text .crumb, .p-hero-text h1, .p-hero-text .bars, .p-hero-text p,
+    .tenaga-hero .tenaga-crumb, .tenaga-hero h1, .tenaga-hero .tenaga-bars, .tenaga-hero p {
+        transition: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
     html { scroll-behavior: auto; }
 }
 
@@ -2035,7 +2098,7 @@ input[type="file"].mg-input { height: auto; padding: 10px 14px; cursor: pointer;
     max-width: 100%;
     margin: 0 0 20px;
     color: #fff;
-    font-family: "Syne", "Plus Jakarta Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(34px, 4.2vw, 58px);
     font-weight: 800;
     line-height: 1.12;
@@ -2712,7 +2775,7 @@ input[type="file"].mg-input { height: auto; padding: 10px 14px; cursor: pointer;
     margin: 0 0 16px;
     color: #fff;
     text-transform: uppercase;
-    font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.9rem, 4vw, 3.1rem);
     font-weight: 800;
     letter-spacing: -.01em;
@@ -2731,7 +2794,7 @@ input[type="file"].mg-input { height: auto; padding: 10px 14px; cursor: pointer;
 .tenaga-page .tenaga-heading h2 {
     margin: 0 0 9px;
     color: var(--navy-800);
-    font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.7rem, 3vw, 2.35rem);
     font-weight: 800;
     letter-spacing: -.03em;
@@ -2773,7 +2836,7 @@ input[type="file"].mg-input { height: auto; padding: 10px 14px; cursor: pointer;
 .tenaga-page .kepsek-foto img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .tenaga-page .kepsek-info { position: relative; z-index: 1; min-width: 0; }
 .tenaga-page .tenaga-jabatan { display: inline-block; color: var(--yellow-400); font-size: .78rem; font-weight: 800; letter-spacing: .13em; }
-.tenaga-page .kepsek-info h3 { margin: 12px 0 8px; color: #fff; font-family: 'Syne', sans-serif; font-size: clamp(1.7rem, 3.5vw, 2.6rem); line-height: 1.2; overflow-wrap: anywhere; }
+.tenaga-page .kepsek-info h3 { margin: 12px 0 8px; color: #fff; font-family: var(--font-display); font-size: clamp(1.7rem, 3.5vw, 2.6rem); line-height: 1.2; overflow-wrap: anywhere; }
 .tenaga-page .kepsek-info p { margin: 8px 0 0; color: rgba(255,255,255,.78); line-height: 1.8; }
 .tenaga-page .kepsek-info p.kepsek-sambutan { margin-top: 18px; padding-left: 16px; border-left: 3px solid var(--sky-400); }
 
@@ -2804,7 +2867,7 @@ input[type="file"].mg-input { height: auto; padding: 10px 14px; cursor: pointer;
 .tenaga-page .guru-foto img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .35s ease; }
 .tenaga-page .guru-card:hover .guru-foto img { transform: scale(1.04); }
 .tenaga-page .guru-info { padding: 20px 18px 22px; }
-.tenaga-page .guru-info h3 { margin: 0 0 9px; color: var(--navy-800); font-family: 'Syne', 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.tenaga-page .guru-info h3 { margin: 0 0 9px; color: var(--navy-800); font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
 .tenaga-page .guru-info p { margin: 7px 0 0; line-height: 1.6; overflow-wrap: anywhere; }
 .tenaga-page .guru-jabatan { color: var(--blue-600); font-size: .85rem; font-weight: 700; }
 .tenaga-page .guru-mapel { color: var(--muted); font-size: .83rem; }
@@ -3508,7 +3571,7 @@ input[type="file"].mg-input { height: auto; padding: 10px 14px; cursor: pointer;
 .st-crumb b { font-weight: 700; }
 .st-crumb-dot { width: 18px; height: 18px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 4px rgba(251, 191, 36, .3); }
 .st-title {
-    margin: 22px 0 26px; font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    margin: 22px 0 26px; font-family: var(--font-display);
     font-size: clamp(28px, 3.3vw, 46px); font-weight: 800; line-height: 1.15;
     letter-spacing: .5px; text-transform: uppercase;
 }
