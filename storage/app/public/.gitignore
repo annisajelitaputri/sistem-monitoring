@@ -1,2 +1,10 @@
 *
 !.gitignore
+!publik/
+!publik/**
+!berita/
+!berita/**
+!kegiatan/
+!kegiatan/**
+!foto-guru/
+!foto-guru/**
