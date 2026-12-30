@@ -2,11 +2,6 @@
 
 @section('title', 'Tenaga Pendidik')
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/tenaga-pendidik.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/guru-detail.css') }}">
-@endpush
-
 @section('content')
 @php
     $kepsek = $kepsek ?? \App\Models\Guru::where('status', 'aktif')
@@ -35,7 +30,7 @@
 
     <section
         class="tenaga-hero"
-        style="--hero-img: url('{{ asset('assets/img/NAMA-FOTO-HERO.jpg') }}')"
+        style="--hero-img: url('{{ asset('storage/publik/hero-1.jpg') }}')"
     >
         <div class="tenaga-container">
             <nav class="tenaga-crumb">

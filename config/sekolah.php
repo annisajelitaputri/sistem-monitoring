@@ -27,7 +27,7 @@ return [
     'lat'       => -2.7401662,
     'lng'       => 120.1434149,
 
-    // Foto gedung sekolah untuk bagian atas halaman (taruh di public/assets/images/)
-    'foto_hero' => 'assets/images/hero-sekolah.jpg',
-    'logo'      => 'assets/images/logo.png',
+    // Foto gedung sekolah dan logo (disimpan di storage/app/public/publik/)
+    'foto_hero' => 'storage/publik/hero-1.jpg',
+    'logo'      => 'storage/publik/logo.png',
 ];

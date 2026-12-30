@@ -2,7 +2,6 @@
 <html lang="id">
 <head>
     @include('partials.header')
-    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}">
     <style>
         .lg-card-logo { display: flex; justify-content: center; margin-bottom: 14px; }
         .lg-card-logo img { width: 84px; height: 84px; object-fit: contain; }

@@ -4,10 +4,6 @@
 @section('page-title', 'Kelola berita')
 @section('page-subtitle', 'Kelola berita dan pengumuman sekolah')
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/admin-manage.css') }}">
-@endpush
-
 @section('content')
 @include('partials.form-errors')
 

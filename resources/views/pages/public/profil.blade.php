@@ -4,14 +4,6 @@
 @section('title', 'Profil Sekolah')
 @section('body', 'home')
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/profil.css') }}">
-@endpush
-
-@push('scripts')
-    <script src="{{ asset('assets/js/profil.js') }}" defer></script>
-@endpush
-
 @php
     $fasilitas = [
         [

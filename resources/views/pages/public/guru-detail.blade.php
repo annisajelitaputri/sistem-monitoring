@@ -2,11 +2,6 @@
 
 @section('title', $guru->nama)
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/tenaga-pendidik.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/guru-detail.css') }}">
-@endpush
-
 @section('content')
 @php
     $jabatanList = $guru->jabatan_list;

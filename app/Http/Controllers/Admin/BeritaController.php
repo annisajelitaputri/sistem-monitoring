@@ -67,9 +67,8 @@ class BeritaController extends Controller
 
         $berita->update($data);
 
-        // PESAN DIAGNOSIS (sementara)
         return redirect()->route('admin.berita.index')
-            ->with('success', 'Diperbarui: ID ' . $berita->id . ' | judul sekarang: ' . $berita->fresh()->judul);
+            ->with('success', 'Berita berhasil diperbarui.');
     }
 
     public function destroy(Berita $berita)
@@ -78,11 +77,9 @@ class BeritaController extends Controller
             Storage::disk('public')->delete($berita->gambar);
         }
 
-        $id = $berita->id;
-        $jumlah = $berita->delete();
+        $berita->delete();
 
-        // PESAN DIAGNOSIS (sementara)
         return redirect()->route('admin.berita.index')
-            ->with('success', 'Hapus ID ' . $id . ' | hasil: ' . var_export($jumlah, true) . ' | sisa di database: ' . Berita::count());
+            ->with('success', 'Berita berhasil dihapus.');
     }
 }

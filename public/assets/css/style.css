@@ -362,14 +362,14 @@ svg:not([width]) { width: 1em; height: 1em; flex-shrink: 0; }
 .lg-left { position: relative; overflow: hidden; color: #fff; border-radius: 0 64px 64px 0; background: #10267f; z-index: 2; }
 .lg-left-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .lg-left-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 38, 127, .78) 0%, rgba(24, 56, 170, .86) 55%, rgba(35, 88, 230, .96) 100%); }
-.lg-left-inner { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 112px 100px 40px; }
+.lg-left-inner { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding: clamp(40px, 6vh, 80px) 100px 40px; }
 
-.lg-brand { display: inline-flex; align-items: center; gap: 16px; align-self: flex-start; }
-.lg-brand-logo { width: 72px; height: 72px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 22px rgba(0,0,0,.2); }
+.lg-brand { display: inline-flex; align-items: center; gap: 16px; align-self: flex-start; flex-shrink: 0; }
+.lg-brand-logo { width: 72px; height: 72px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex-shrink: 0; overflow: hidden; box-shadow: 0 8px 22px rgba(0,0,0,.2); }
 .lg-brand-logo img { width: 60px; height: 60px; object-fit: contain; }
 .lg-brand-name { font-family: var(--font-display); font-size: 25px; letter-spacing: 1px; }
 
-.lg-hero { margin-top: -40px; }
+.lg-hero { margin-top: 0; }
 .lg-badge { display: inline-flex; align-items: center; gap: 12px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); padding: 11px 24px 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; backdrop-filter: blur(6px); margin-bottom: 26px; }
 .lg-badge .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--gold); }
 .lg-hero h1 { font-size: clamp(38px, 4.2vw, 58px); line-height: 1.1; font-weight: 700; max-width: 470px; margin-bottom: 20px; letter-spacing: -.5px; }
@@ -449,7 +449,7 @@ svg:not([width]) { width: 1em; height: 1em; flex-shrink: 0; }
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1200px) {
-    .lg-left-inner { padding: 80px 56px 36px; }
+    .lg-left-inner { padding: clamp(36px, 5vh, 64px) 56px 36px; }
     .lg-box { margin-left: 40px; }
 }
 

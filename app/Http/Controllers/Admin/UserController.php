@@ -52,15 +52,6 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
-        // ===== DEBUG SEMENTARA (hapus setelah masalah selesai) =====
-        logger('EDIT AKUN', [
-            'id'           => $user->id,
-            'username'     => $request->username,
-            'ada_password' => $request->filled('password'),
-            'panjang'      => strlen((string) $request->password),
-        ]);
-        // ===== AKHIR DEBUG =====
-
         if ($request->input('role', $user->role) === 'guru'
             && !$request->filled('guru_id')
             && $user->guru_id) {

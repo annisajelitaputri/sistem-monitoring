@@ -385,6 +385,7 @@ function drawLineChart(el, labels, values) {
 
     svg += '</svg>';
     el.innerHTML = svg;
+}
 
   /* ==================== DATA MAPEL ==================== */
 /* TEMPEL di paling bawah file JS admin Anda */
@@ -485,8 +486,6 @@ function drawLineChart(el, labels, values) {
         initMapel();
     }
 })();
-
-}
 
 /* =====================================================
    SMKN 9 Luwu — Halaman Tenaga Pendidik
@@ -848,11 +847,13 @@ function setupReveal() {
    INIT
    ===================================================== */
 document.addEventListener("DOMContentLoaded", () => {
-  renderKepsek();
-  renderGuru();
-  setupSearch();
-  setupModal();
-  setupNavbar();
+  if ($("#kepsekNama") && $("#kepsekCard")) renderKepsek();
+  if (grid && $("#guruModal")) {
+    renderGuru();
+    if ($("#searchGuru") && $("#emptyState")) setupSearch();
+    setupModal();
+  }
+  if ($("#navToggle") && $("#navLinks")) setupNavbar();
   setupReveal();
 });
 

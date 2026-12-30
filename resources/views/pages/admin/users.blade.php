@@ -4,10 +4,6 @@
 @section('page-title', 'Akun pengguna')
 @section('page-subtitle', 'Kelola akun dan hak akses')
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/admin-manage.css') }}">
-@endpush
-
 @section('content')
 @include('partials.form-errors')
 

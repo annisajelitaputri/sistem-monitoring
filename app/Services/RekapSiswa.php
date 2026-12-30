@@ -35,7 +35,6 @@ class RekapSiswa
 
     /**
      * Hitung H, S, I, A, total, dan persen hadir per siswa.
-     *
      * @param  Collection  $siswas  koleksi model Siswa (butuh id & nama)
      */
     public static function hitung(Collection $siswas, Carbon $start, Carbon $end): Collection

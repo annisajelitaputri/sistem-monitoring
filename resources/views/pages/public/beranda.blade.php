@@ -3,12 +3,8 @@
 @section('title', 'Beranda')
 @section('body', 'home')
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/beranda.css') }}">
-@endpush
 @push('scripts')
     <script>window.BERANDA = @json($data);</script>
-    <script src="{{ asset('assets/js/beranda.js') }}" defer></script>
 @endpush
 
 @section('content')

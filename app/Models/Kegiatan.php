@@ -8,6 +8,6 @@ class Kegiatan extends Model
 {
     protected $table = 'kegiatan';
     public $timestamps = false;
-    protected $fillable = ['judul', 'deskripsi', 'tanggal', 'foto'];
+    protected $fillable = ['judul', 'deskripsi', 'tanggal', 'foto', 'status'];
     protected $casts = ['tanggal' => 'date'];
 }

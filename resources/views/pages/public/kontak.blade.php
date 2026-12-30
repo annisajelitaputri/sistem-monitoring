@@ -8,10 +8,6 @@
 @endphp
 
 @section('title', 'Kontak')
-@section('crumb', 'Kontak')
-@section('hero-title', 'Hubungi Kami')
-@section('hero-text', 'Punya pertanyaan seputar sekolah? Kunjungi kami atau hubungi lewat kontak resmi di bawah ini.')
-@section('hero-icon', 'phone')
 
 @push('styles')
 <style>
@@ -20,7 +16,24 @@
 @endpush
 
 @section('content')
-    <div class="st-kontak">
+<div class="tenaga-page">
+    <section class="tenaga-hero" style="--hero-img: url('{{ asset(config('sekolah.foto_hero')) }}');">
+        <div class="tenaga-container">
+            <nav class="tenaga-crumb">
+                <span class="dot"></span>
+                <a href="{{ url('/') }}">Beranda</a>
+                <span>/</span>
+                <strong>Kontak</strong>
+            </nav>
+            <h1>Hubungi Kami</h1>
+            <div class="tenaga-bars"><span></span><span></span><span></span></div>
+            <p>Punya pertanyaan seputar sekolah? Kunjungi kami atau hubungi lewat kontak resmi di bawah ini.</p>
+        </div>
+    </section>
+
+    <section class="tenaga-section">
+        <div class="tenaga-container">
+            <div class="st-kontak">
 
         <div class="st-info-list">
             <div class="st-info">
@@ -77,5 +90,8 @@
             </a>
         </div>
 
-    </div>
+            </div>
+        </div>
+    </section>
+</div>
 @endsection

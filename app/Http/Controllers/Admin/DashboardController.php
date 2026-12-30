@@ -37,36 +37,58 @@ class DashboardController extends Controller
         $today = now()->toDateString();
 
         try {
-            $siswaHadir = DB::table('absensi_siswa')->whereDate('tanggal', $today)->where('status', 'hadir')->count();
-            $siswaTidakHadir = DB::table('absensi_siswa')->whereDate('tanggal', $today)->where('status', '!=', 'hadir')->count();
-            $guruHadir = DB::table('absensi_guru')->whereDate('tanggal', $today)->where('status', 'hadir')->count();
+            $hadirIds = DB::table('absensi_siswa')
+                ->whereDate('tanggal', $today)
+                ->where('status', 'hadir')
+                ->distinct()
+                ->pluck('siswa_id');
 
-            // Kehadiran 7 hari terakhir (persen siswa hadir per hari)
+            $siswaHadir = $hadirIds->count();
+            $siswaTidakHadir = DB::table('absensi_siswa')
+                ->whereDate('tanggal', $today)
+                ->where('status', '!=', 'hadir')
+                ->whereNotIn('siswa_id', $hadirIds)
+                ->distinct()
+                ->count('siswa_id');
+            $guruHadir = DB::table('absensi_guru')
+                ->whereDate('tanggal', $today)
+                ->whereIn('status', ['hadir', 'dinas_luar'])
+                ->distinct()
+                ->count('guru_id');
+
+            // Kehadiran 7 hari terakhir (persen siswa unik hadir per hari)
             $hari = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
             $labels = [];
             $values = [];
             for ($i = 6; $i >= 0; $i--) {
                 $tgl = now()->subDays($i);
-                $hadir = DB::table('absensi_siswa')->whereDate('tanggal', $tgl)->where('status', 'hadir')->count();
-                $semua = DB::table('absensi_siswa')->whereDate('tanggal', $tgl)->count();
+                $hadir = DB::table('absensi_siswa')
+                    ->whereDate('tanggal', $tgl)
+                    ->where('status', 'hadir')
+                    ->distinct()
+                    ->count('siswa_id');
+                $semua = DB::table('absensi_siswa')
+                    ->whereDate('tanggal', $tgl)
+                    ->distinct()
+                    ->count('siswa_id');
                 $labels[] = $hari[$tgl->dayOfWeek];
                 $values[] = $semua > 0 ? round($hadir / $semua * 100) : 0;
             }
 
-            // Kehadiran per kelas hari ini (persen)
+            // Kehadiran per kelas hari ini (persen siswa aktif unik)
             $perKelas = DB::table('kelas')
                 ->selectRaw(
                     "kelas.nama_kelas,
-                     (select count(*) from siswa where siswa.kelas_id = kelas.id) as total,
-                     (select count(*) from absensi_siswa a join siswa s on s.id = a.siswa_id
-                        where s.kelas_id = kelas.id and date(a.tanggal) = ? and a.status = 'hadir') as hadir",
+                     (select count(*) from siswa where siswa.kelas_id = kelas.id and siswa.status = 'aktif') as total,
+                     (select count(distinct a.siswa_id) from absensi_siswa a join siswa s on s.id = a.siswa_id
+                        where s.kelas_id = kelas.id and s.status = 'aktif' and date(a.tanggal) = ? and a.status = 'hadir') as hadir",
                     [$today]
                 )
                 ->limit(8)
                 ->get()
                 ->map(fn ($k) => [
                     'nama'  => $k->nama_kelas,
-                    'nilai' => $k->total > 0 ? (int) round($k->hadir / $k->total * 100) : 0,
+                    'nilai' => $k->total > 0 ? min(100, (int) round($k->hadir / $k->total * 100)) : 0,
                 ])->all();
 
             // Kelas yang belum diabsen hari ini

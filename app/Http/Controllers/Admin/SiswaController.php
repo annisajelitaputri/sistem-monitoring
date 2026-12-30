@@ -33,7 +33,7 @@ class SiswaController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        $kelasOpsi = array_keys(self::KELAS_OPSI);
+        $kelasOpsi = $this->kelasOpsi();
 
         return view('pages.admin.siswa', compact('siswas', 'kelasOpsi'));
     }
@@ -59,21 +59,32 @@ class SiswaController extends Controller
         return redirect()->route('admin.siswa.index')->with('success', 'Data siswa berhasil dihapus.');
     }
 
+    private function kelasOpsi(): array
+    {
+        $dariDb = Kelas::orderBy('nama_kelas')->pluck('nama_kelas')->unique()->all();
+
+        return array_values(array_unique(array_merge(array_keys(self::KELAS_OPSI), $dariDb)));
+    }
+
     private function dataSiswa(Request $request, ?int $ignoreId = null): array
     {
+        $kelasOpsi = $this->kelasOpsi();
+
         $data = $request->validate([
             'nis'           => ['required', 'string', 'max:20', Rule::unique(Siswa::class, 'nis')->ignore($ignoreId)],
             'nama'          => ['required', 'string', 'max:100'],
             'jenis_kelamin' => ['required', Rule::in(['L', 'P'])],
-            'kelas'         => ['required', Rule::in(array_keys(self::KELAS_OPSI))],
+            'kelas'         => ['required', Rule::in($kelasOpsi)],
             'status'        => ['required', Rule::in(['aktif', 'nonaktif'])],
         ]);
 
-        // Buat kelas di database kalau belum ada, lalu hubungkan ke siswa
-        $kelas = Kelas::firstOrCreate(
-            ['nama_kelas' => $data['kelas'], 'tahun_ajaran' => self::TAHUN_AJARAN],
-            ['jurusan' => self::KELAS_OPSI[$data['kelas']]]
-        );
+        // Cari kelas yang sudah ada terlebih dahulu; jika belum ada, buat dengan tahun ajaran default
+        $kelas = Kelas::where('nama_kelas', $data['kelas'])->orderByDesc('tahun_ajaran')->first()
+            ?? Kelas::create([
+                'nama_kelas'   => $data['kelas'],
+                'tahun_ajaran' => self::TAHUN_AJARAN,
+                'jurusan'      => self::KELAS_OPSI[$data['kelas']] ?? '-',
+            ]);
 
         unset($data['kelas']);
         $data['kelas_id'] = $kelas->id;

@@ -3,10 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
@@ -28,26 +26,27 @@ class LoginController extends Controller
         // Login memakai kolom "username" (admin: "admin", guru: NIP)
         $username = trim($request->login);
 
-        // ===== DEBUG SEMENTARA (hapus setelah masalah selesai) =====
-        $u = User::where('username', $username)->first();
-        logger('LOGIN DEBUG', [
-            'input_login'    => $username,
-            'user_ditemukan' => (bool) $u,
-            'status_akun'    => $u->status ?? null,
-            'panjang_sandi'  => strlen((string) $request->password),
-            'sandi_cocok'    => $u ? Hash::check($request->password, $u->password) : null,
-        ]);
-        // ===== AKHIR DEBUG =====
-
         $credentials = [
             'username' => $username,
             'password' => $request->password,
         ];
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $user = Auth::user();
+
+            if (isset($user->status) && $user->status !== 'aktif') {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()
+                    ->withErrors(['login' => 'Akun Anda sedang nonaktif. Silakan hubungi admin sekolah.'])
+                    ->onlyInput('login', 'remember');
+            }
+
             $request->session()->regenerate();
 
-            $role = Auth::user()->role ?? null;
+            $role = $user->role ?? null;
 
             return match ($role) {
                 'admin' => redirect()->intended('/admin/dashboard'),
